@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ProtoForge mark">
+  <defs>
+    <linearGradient id="pfTop" x1="9" y1="6" x2="55" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="pfGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".25"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".05"/>
+    </linearGradient>
+  </defs>
+  <!-- top face: solid (the finished model) -->
+  <path d="M32 6 54.5 19 32 32 9.5 19Z" fill="url(#pfTop)"/>
+  <!-- left face: points (the photo) -->
+  <path d="M9.5 19 32 32V58L9.5 45Z" fill="url(#pfGlow)" stroke="#22d3ee" stroke-opacity=".35" stroke-width=".8"/>
+  <g fill="#22d3ee">
+    <circle cx="13.3" cy="25.6" r="1.6"/><circle cx="13.3" cy="31.3" r="1.6"/><circle cx="13.3" cy="37.1" r="1.6"/><circle cx="13.3" cy="42.8" r="1.6"/>
+    <circle cx="18.3" cy="28.5" r="1.6"/><circle cx="18.3" cy="34.2" r="1.6"/><circle cx="18.3" cy="40" r="1.6"/><circle cx="18.3" cy="45.7" r="1.6"/>
+    <circle cx="23.2" cy="31.3" r="1.6"/><circle cx="23.2" cy="37.1" r="1.6"/><circle cx="23.2" cy="42.8" r="1.6"/><circle cx="23.2" cy="48.5" r="1.6"/>
+    <circle cx="28.2" cy="34.2" r="1.6"/><circle cx="28.2" cy="39.9" r="1.6"/><circle cx="28.2" cy="45.7" r="1.6"/><circle cx="28.2" cy="51.4" r="1.6"/>
+  </g>
+  <!-- right face: wireframe (the CAD) -->
+  <g fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M32 32 54.5 19V45L32 58Z"/>
+    <path d="M39.5 27.7V53.7M47 23.3V49.3M32 40.7 54.5 27.7M32 49.3 54.5 36.3"/>
+  </g>
+</svg>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProtoForge 3D: from one photo to a 3D model and CAD</title>
+  <meta name="description" content="ProtoForge turns a single photo into a textured 3D model or an editable CAD assembly with every part and fastener. Built in Hyderabad by Goutham Kulkarni.">
+  <meta property="og:title" content="ProtoForge 3D">
+  <meta property="og:description" content="From one photo to a 3D model you can print, edit and manufacture.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="ProtoForge 3D home"><img src="logo.svg" alt="ProtoForge 3D" width="200" height="40"></a>
+    <nav>
+      <a href="#modes">Product</a>
+      <a href="#how">How it works</a>
+      <a href="#beast">Beast</a>
+      <a href="#results">Results</a>
+      <a href="#team">Team</a>
+      <a class="pill" href="#contact">Early access</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="forge" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Photo → 3D → CAD · built in Hyderabad</p>
+        <h1>Drop a photo.<br><span class="grad">Get the whole object.</span></h1>
+        <p class="lead">ProtoForge turns a single picture into a textured 3D model you can print, or a CAD assembly in millimetres with every part, nut and bolt inside it.</p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:founder@protoforge-3d.com?subject=ProtoForge%20early%20access">Request early access</a>
+          <a class="btn ghost" href="#how">See how it works ↓</a>
+        </div>
+        <ol class="stages" aria-label="What happens to your photo">
+          <li data-stage="0">Photo</li><li data-stage="1">Points</li><li data-stage="2">Wireframe</li><li data-stage="3">Solid</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FORMATS MARQUEE -->
+    <div class="marquee" aria-label="Export formats">
+      <div class="track">
+        <span>.STEP</span><span>.STL</span><span>.GLB</span><span>BOM .CSV</span><span>Exploded views</span><span>X-ray</span><span>Fasteners</span><span>8K textures</span><span>Android app</span>
+        <span>.STEP</span><span>.STL</span><span>.GLB</span><span>BOM .CSV</span><span>Exploded views</span><span>X-ray</span><span>Fasteners</span><span>8K textures</span><span>Android app</span>
+      </div>
+    </div>
+
+    <!-- MODES -->
+    <section id="modes" class="wrap">
+      <p class="kicker reveal">Two engines in one app</p>
+      <h2 class="reveal">Choose how the picture becomes 3D.</h2>
+      <div class="modes">
+        <article class="mode reveal tilt">
+          <div class="mode-icon">📸</div>
+          <h3>Photo-exact 3D</h3>
+          <p>One textured model that looks like your picture. Your real photo pixels are projected onto every surface they show; the sides the photo can't see are drawn by our image model and remembered, so each new run of the same picture starts from the best result so far.</p>
+          <ul>
+            <li>Face photo → face model. Full-body photo → full body.</li>
+            <li>Regenerate with words: “face the camera”, “sharper ears”.</li>
+            <li>Accuracy report against your photo.</li>
+            <li><code>.glb</code> with texture · <code>.stl</code> for printing</li>
+          </ul>
+        </article>
+        <article class="mode reveal tilt alt">
+          <div class="mode-icon">⚙️</div>
+          <h3>Match-picture CAD</h3>
+          <p>An engineering model, not a shell. ProtoForge identifies the object, researches its real construction and builds each part as a parametric solid in millimetres, including the hidden internals and the hardware that holds them together.</p>
+          <ul>
+            <li>Assembled, exploded and X-ray views.</li>
+            <li>Break any assembly down, level by level.</li>
+            <li>Compare materials: weight, cost, strength, CO₂.</li>
+            <li><code>.step</code> for SolidWorks / Fusion / FreeCAD · BOM <code>.csv</code></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section id="how" class="wrap">
+      <p class="kicker reveal">Four steps</p>
+      <h2 class="reveal">From upload to manufacturing files.</h2>
+      <div class="timeline">
+        <div class="step reveal"><span class="num">01</span><h3>Upload</h3><p>A photo, render or sketch, plus optional back and side views or a spec sheet.</p></div>
+        <div class="step reveal"><span class="num">02</span><h3>Detect &amp; build</h3><p>Beast identifies the object and builds it on cloud GPUs while you watch live progress.</p></div>
+        <div class="step reveal"><span class="num">03</span><h3>Design</h3><p>Fix dimensions, swap materials, split parts, or regenerate with an instruction.</p></div>
+        <div class="step reveal"><span class="num">04</span><h3>Compare &amp; export</h3><p>Original and new design side by side, then download CAD, mesh and report.</p></div>
+      </div>
+    </section>
+
+    <!-- BEAST -->
+    <section id="beast" class="wrap beast">
+      <div class="beast-copy">
+        <p class="kicker reveal">Our own AI engine</p>
+        <h2 class="reveal">Meet <span class="grad">Beast</span>. It gets better every time you use it.</h2>
+        <p class="reveal">ProtoForge runs on Beast, the engine we build and train ourselves. It runs on Google Cloud GPUs in India and combines open-licence 3D, vision and image models with our CAD pipeline. Your pictures are processed only on our own servers.</p>
+        <p class="reveal">Every model a user accepts (a part list, a fastener set, a drawn hidden side) becomes training data. Beast retrains on it, and the next picture comes out better.</p>
+      </div>
+      <div class="loop reveal" aria-label="Beast learning loop: upload, build, you accept, training data, better Beast">
+        <svg viewBox="0 0 320 320">
+          <defs><linearGradient id="ring" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+          <circle cx="160" cy="160" r="118" fill="none" stroke="#1d2a4d" stroke-width="2"/>
+          <circle class="ring" cx="160" cy="160" r="118" fill="none" stroke="url(#ring)" stroke-width="3" stroke-dasharray="90 652" stroke-linecap="round"/>
+        </svg>
+        <span class="node n1">Upload</span>
+        <span class="node n2">Build</span>
+        <span class="node n3">You accept</span>
+        <span class="node n4">Training data</span>
+        <span class="node n5">Better Beast</span>
+        <img class="loop-mark" src="logo-mark.svg" alt="">
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="wrap">
+      <p class="kicker reveal">Real outputs</p>
+      <h2 class="reveal">Pictures in. Models out.</h2>
+      <div class="gallery">
+        <figure class="reveal tilt"><img src="images/result-1.jpg" alt="Panther bust built by ProtoForge" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Panther bust · photo-exact 3D</figcaption></figure>
+        <figure class="reveal tilt"><img src="images/result-2.jpg" alt="Dragon head built by ProtoForge" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Dragon head · photo-exact 3D</figcaption></figure>
+        <figure class="reveal tilt"><img src="images/result-3.jpg" alt="CAD assembly built by ProtoForge" loading="lazy" onerror="this.parentElement.remove()"><figcaption>CAD assembly · parts list</figcaption></figure>
+        <figure class="reveal tilt"><img src="images/result-4.jpg" alt="Exploded CAD view built by ProtoForge" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Exploded view · fasteners</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- WHO -->
+    <section class="wrap">
+      <p class="kicker reveal">Who it's for</p>
+      <div class="who">
+        <div class="chip-card reveal"><h3>Designers &amp; engineers</h3><p>Turn a concept render or a product photo into an editable starting assembly.</p></div>
+        <div class="chip-card reveal"><h3>3D-printing makers</h3><p>Print figures, busts and spare parts from a single picture.</p></div>
+        <div class="chip-card reveal"><h3>Students &amp; teachers</h3><p>See how a real machine is built, down to its bolts, in exploded view.</p></div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="wrap">
+      <p class="kicker reveal">Team</p>
+      <div class="person reveal">
+        <div class="avatar">GK</div>
+        <div>
+          <h3>Goutham Kulkarni</h3>
+          <p class="muted">Founder · Hyderabad, India</p>
+          <p>Goutham designs and builds ProtoForge end to end: the web and Android apps, the CAD pipeline, and the Beast engine with its training loop.</p>
+        </div>
+      </div>
+      <p class="muted small reveal">ProtoForge is an early-stage, pre-incorporation startup based in Hyderabad.</p>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="wrap">
+      <div class="final reveal">
+        <h2>Have a picture you want in 3D?</h2>
+        <p>Early access, partnerships or questions, write to us.</p>
+        <a class="btn primary big" href="mailto:founder@protoforge-3d.com">founder@protoforge-3d.com</a>
+      </div>
+    </section>
+
+    <section id="privacy" class="wrap fine">
+      <h2>Privacy</h2>
+      <p>Pictures you upload are sent only to ProtoForge's own servers to build your model. We do not sell your data or send it to other AI services. Models you accept may be used to improve our engine; email us to have your pictures and models deleted.</p>
+    </section>
+  </main>
+
+  <footer>
+    <img src="logo-mark.svg" alt="" width="28" height="28">
+    <span>© 2026 ProtoForge · Hyderabad, India · <a href="mailto:founder@protoforge-3d.com">founder@protoforge-3d.com</a></span>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
