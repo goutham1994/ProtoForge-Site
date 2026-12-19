@@ -130,11 +130,45 @@
     <section id="results" class="wrap">
       <p class="kicker reveal">Real outputs</p>
       <h2 class="reveal">Pictures in. Models out.</h2>
-      <div class="gallery">
-        <figure class="reveal tilt"><img src="images/result-1.jpg" alt="Panther bust built by ProtoForge" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Panther bust · photo-exact 3D</figcaption></figure>
-        <figure class="reveal tilt"><img src="images/result-2.jpg" alt="Dragon head built by ProtoForge" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Dragon head · photo-exact 3D</figcaption></figure>
-        <figure class="reveal tilt"><img src="images/result-3.jpg" alt="CAD assembly built by ProtoForge" loading="lazy" onerror="this.parentElement.remove()"><figcaption>CAD assembly · parts list</figcaption></figure>
-        <figure class="reveal tilt"><img src="images/result-4.jpg" alt="Exploded CAD view built by ProtoForge" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Exploded view · fasteners</figcaption></figure>
+      <p class="muted reveal">Unedited screenshots from the ProtoForge app.</p>
+
+      <div class="case reveal">
+        <div class="case-head">
+          <span class="tag">📸 Photo-exact 3D</span>
+          <h3>One character photo → a full 3D figure</h3>
+          <p>A single front picture becomes a textured, rotatable model, including the back and sides the photo never showed, ready to export as <code>.glb</code> or print as <code>.stl</code>.</p>
+        </div>
+        <div class="showcase" data-show>
+          <figure class="stage"><img src="images/char-app.webp" alt="ProtoForge app: character photo on the left, generated 3D model on the right" loading="lazy"><figcaption>The photo in, the 3D model out, inside the app</figcaption></figure>
+          <div class="thumbs">
+            <button class="on" data-src="images/char-app.webp" data-cap="The photo in, the 3D model out, inside the app"><img src="images/char-app-t.webp" alt=""></button>
+            <button data-src="images/char-front.webp" data-cap="Generated 3D model, front"><img src="images/char-front-t.webp" alt=""></button>
+            <button data-src="images/char-detail.webp" data-cap="Close-up: gloves, belt and gear modelled in 3D"><img src="images/char-detail-t.webp" alt=""></button>
+            <button data-src="images/char-side.webp" data-cap="A side the photo never showed, built by Beast"><img src="images/char-side-t.webp" alt=""></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="case reveal">
+        <div class="case-head">
+          <span class="tag alt">⚙️ Match-picture CAD</span>
+          <h3>A V8 line drawing → a working CAD assembly</h3>
+          <p>Beast identified the engine from a black-and-white drawing, then built it as real parts in millimetres, grouped into subsystems, each with dimensions, materials and alternatives. X-ray and exploded views show what's inside.</p>
+        </div>
+        <div class="showcase" data-show>
+          <figure class="stage"><img src="images/engine-detect.webp" alt="ProtoForge app: V8 engine line drawing detected and turned into a 3D CAD assembly" loading="lazy"><figcaption>Drawing detected as a V8 engine and built as a 3D assembly</figcaption></figure>
+          <div class="thumbs">
+            <button class="on" data-src="images/engine-detect.webp" data-cap="Drawing detected as a V8 engine and built as a 3D assembly"><img src="images/engine-detect-t.webp" alt=""></button>
+            <button data-src="images/engine-design.webp" data-cap="Design step: every subsystem and part, with real dimensions"><img src="images/engine-design-t.webp" alt=""></button>
+            <button data-src="images/engine-exploded.webp" data-cap="Exploded X-ray view of the whole engine"><img src="images/engine-exploded-t.webp" alt=""></button>
+            <button data-src="images/engine-exploded-app.webp" data-cap="Exploded view with the parts tree"><img src="images/engine-exploded-app-t.webp" alt=""></button>
+            <button data-src="images/engine-crank-xray.webp" data-cap="Crank train highlighted in X-ray: crankshaft, flywheel, 8 pistons"><img src="images/engine-crank-xray-t.webp" alt=""></button>
+            <button data-src="images/engine-timing.webp" data-cap="Timing drive: chain and cover"><img src="images/engine-timing-t.webp" alt=""></button>
+            <button data-src="images/engine-lube.webp" data-cap="Lubrication: oil pan, pump and strainer"><img src="images/engine-lube-t.webp" alt=""></button>
+            <button data-src="images/engine-ignition.webp" data-cap="Ignition: distributor, 8 spark plugs and leads"><img src="images/engine-ignition-t.webp" alt=""></button>
+            <button data-src="images/engine-crank.webp" data-cap="Crank train close-up with material alternatives"><img src="images/engine-crank-t.webp" alt=""></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -182,6 +216,7 @@
     <span>© 2026 ProtoForge · Hyderabad, India · <a href="mailto:founder@protoforge-3d.com">founder@protoforge-3d.com</a></span>
   </footer>
 
+  <script src="effects.js" defer></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>
